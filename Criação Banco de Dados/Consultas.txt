@@ -1,0 +1,23 @@
+select s.CPF, s.nome, j.Posição ,s.salario, s.dataNasc, s.Nacionalidade, s.Franquia_Time, j.FG, j.PPG,j.APG, j.RPG, j.TOPG, j.STLPG, j.BLKPG
+from sócio s inner join jogador j on s.CPF=j.Cpf_Socio
+order by j.PPG desc;
+
+select *
+from time
+where conferencia='Oeste';
+
+select *
+from time
+where conferencia='Leste';
+
+select *
+from estadio
+order by capacidade desc;
+
+select *
+from time
+order by MédiaIdade asc;
+
+select s.CPF, s.nome, j.Posição ,s.salario, s.dataNasc, s.Nacionalidade, s.Franquia_Time, j.FG, j.PPG,j.APG, j.RPG, j.TOPG, j.STLPG, j.BLKPG
+from sócio s inner join jogador j on s.CPF=j.Cpf_Socio
+where j.Posição=?;

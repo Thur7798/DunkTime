@@ -1,0 +1,73 @@
+Create database dunktime;
+Use dunktime;
+CREATE TABLE estadio (
+Codigo integer ,
+Capacidade integer,
+Num integer,
+Logradouro varchar(80),
+Bairro varchar(50),
+Cidade varchar(60),
+Estado varchar(50),
+Pais varchar(50),
+Primary key(Codigo)
+);
+CREATE TABLE time (
+Franquia varchar(60),
+Conferencia varchar(10),
+Divisão varchar(40),
+MédiaIdade integer,
+Primary Key(Franquia)
+);
+CREATE TABLE sócio (
+CPF integer,
+salario integer,
+dataNasc date,
+Nacionalidade varchar(50),
+nome varchar(50),
+Franquia_Time varchar(50),
+Primary Key(Cpf),
+Foreign Key(Franquia_Time) references time(Franquia)
+);
+CREATE TABLE tel_socio (
+Cpf_Socio integer,
+Telefone integer,
+Primary Key(Cpf_Socio, Telefone),
+Foreign key(Cpf_Socio) references sócio(CPF)
+);
+CREATE TABLE tecnico (
+Cpf_Socio integer,
+Credencial integer,
+Primary key(Cpf_Socio),
+Foreign key(Cpf_Socio) references sócio(CPF)
+);
+CREATE TABLE jogador (
+Cpf_Socio integer,
+Posição varchar(15),
+FG integer,
+PPG integer,
+APG integer,
+RPG integer,
+TOPG integer,
+STLPG integer,
+BLKPG integer,
+Primary key(Cpf_Socio),
+Foreign key(Cpf_Socio) references sócio(CPF)
+);
+CREATE TABLE jogo (
+Franquia_Casa varchar(50),
+Franquia_Visitante varchar(50),
+cod_estadio integer,
+DataJ date,
+Hora varchar(5),
+primary key(Franquia_Casa, Franquia_Visitante, cod_estadio, DataJ),
+foreign key (Franquia_Casa) references time(Franquia),
+foreign key (Franquia_Visitante) references time(Franquia),
+foreign key (cod_estadio) references estadio(Codigo)
+);
+CREATE TABLE conta (
+ usuario varchar(50),
+ senha varchar(50),
+ nome varchar(50),
+ tipo varchar(20),
+ primary key(usuario)
+);

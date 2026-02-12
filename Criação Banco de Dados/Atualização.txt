@@ -1,0 +1,1 @@
+atualizei a inserção de estadio, antes tinha campos vazios, para não dar problema no java preenchi esses campos :)
